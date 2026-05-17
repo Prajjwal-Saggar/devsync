@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+
+  auth-db:
+    image: postgres:17-alpine
+    container_name: devsync-auth-db
+    environment:
+      POSTGRES_DB: auth_db
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: dev123
+    ports:
+      - "5432:5432"
+    volumes:
+      - auth_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  standup-db:
+    image: postgres:17-alpine
+    container_name: devsync-standup-db
+    environment:
+      POSTGRES_DB: standup_db
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: dev123
+    ports:
+      - "5433:5432"
+    volumes:
+      - standup_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  analytics-db:
+    image: postgres:17-alpine
+    container_name: devsync-analytics-db
+    environment:
+      POSTGRES_DB: analytics_db
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: dev123
+    ports:
+      - "5434:5432"
+    volumes:
+      - analytics_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  notification-db:
+    image: postgres:17-alpine
+    container_name: devsync-notification-db
+    environment:
+      POSTGRES_DB: notification_db
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: dev123
+    ports:
+      - "5435:5432"
+    volumes:
+      - notification_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  auth_data: {}
+  standup_data: {}
+  analytics_data: {}
+  notification_data: {}
