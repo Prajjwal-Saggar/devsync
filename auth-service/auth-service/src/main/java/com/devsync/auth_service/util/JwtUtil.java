@@ -22,10 +22,11 @@ public class JwtUtil {
     }
 
     // called after login/register — creates the token
-    public String generateToken(String email, String role) {
+    public String generateToken(String email, String role, String name) {
         return Jwts.builder()
                 .setSubject(email)
                 .claim("role", role)
+                .claim("name", name)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + expiration))
                 .signWith(getSigningKey(), SignatureAlgorithm.HS256)
@@ -39,6 +40,10 @@ public class JwtUtil {
     // called on every request — pulls role out of token
     public String extractRole(String token) {
         return parseClaims(token).get("role", String.class);
+    }
+
+    public String extractName(String token) {
+        return parseClaims(token).get("name", String.class);
     }
 
     // checks token is valid and not expired

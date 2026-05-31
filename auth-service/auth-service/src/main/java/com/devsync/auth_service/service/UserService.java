@@ -50,7 +50,7 @@ public class UserService {
             AppUser saved = userRepository.save(user);
             log.info("New user {} registered with email {} and role {}" , saved.getName() , saved.getEmail() , saved.getRole());
             //5. Build the JWT token
-            String token =  jwtUtil.generateToken(saved.getEmail(), saved.getRole().name());
+            String token =  jwtUtil.generateToken(saved.getEmail(), saved.getRole().name() , saved.getName())  ;
 
 
             return AuthResponse.builder()
@@ -58,7 +58,7 @@ public class UserService {
                     .name(user.getName())
                     .email(user.getEmail())
                     .role(user.getRole().name())
-                    .message("Login successful")
+                    .message("Registration successful")
                     .build();
         }
 
@@ -73,7 +73,7 @@ public class UserService {
             }
             log.info("User logged in: {}", user.getEmail());
             // 3. generate JWT token
-            String token = jwtUtil.generateToken(user.getEmail(), user.getRole().name());
+            String token = jwtUtil.generateToken(user.getEmail(), user.getRole().name()  , user.getName());
 
             // 4. build and return response
             return AuthResponse.builder()
