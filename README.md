@@ -67,36 +67,7 @@ DevSync centralises daily standups, surfaces blocker trends, auto-generates spri
 <br />
 
 ## ◈ Architecture
-
-DevSync is built on a **microservices architecture** — 4 independent Spring Boot services, each owning its own database schema.
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        React Frontend                        │
-│                    Next.js 14 + Tailwind                     │
-└────────┬────────────────┬────────────────┬───────────────────┘
-         │                │                │
-         ▼                ▼                ▼
-┌──────────────┐ ┌──────────────┐ ┌──────────────────────┐
-│ auth-service │ │standup-service│ │  analytics-service   │
-│   port 8081  │ │  port 8082   │ │      port 8083       │
-│              │ │              │ │                      │
-│ • Register   │ │ • Post       │ │ • Heatmap report     │
-│ • Login      │ │   standup    │ │ • Sprint summary     │
-│ • JWT issue  │ │ • Team feed  │ │ • Blocker frequency  │
-│ • BCrypt     │ │ • History    │ │ • Strategy pattern   │
-└──────┬───────┘ └──────┬───────┘ └──────────┬───────────┘
-       │                │                     │
-       ▼                ▼                     │
-┌──────────┐    ┌──────────────┐              │
-│ auth_db  │    │ standup_db   │◄─────────────┘
-│ port 5432│    │  port 5433   │   (analytics reads via REST)
-└──────────┘    └──────────────┘
-
-         JWT token flows across all services
-         Each service validates independently
-```
-
+![DevSync Architecture](https://github.com/user-attachments/assets/ee1b6582-e452-4ab9-92b7-6295a07c856d)
 <br />
 
 ### Service Responsibilities
