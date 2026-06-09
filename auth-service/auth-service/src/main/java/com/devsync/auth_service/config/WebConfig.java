@@ -11,7 +11,8 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addMapping("/api/**")
                 .allowedOrigins(
                         "http://localhost:5173",  // Vite dev server
-                        "http://localhost:3000"   // fallback
+                        "http://localhost:3000",  // Next.js dev server
+                        "https://devsync-bay.vercel.app" // Production frontend
                 )
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
