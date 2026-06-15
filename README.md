@@ -23,7 +23,7 @@
 
 <br />
 
-[Live Demo](#) &nbsp;·&nbsp; [Report Bug](../../issues) &nbsp;·&nbsp; [Request Feature](../../issues)
+[Live Demo](https://devsync-bay.vercel.app/login) &nbsp;·&nbsp; [Report Bug](../../issues) &nbsp;·&nbsp; [Request Feature](../../issues)
 
 </div>
 
@@ -33,15 +33,8 @@
 
 ## ◈ Screenshots
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!--              ADD YOUR APP SCREENSHOTS BELOW                   -->
-<!--                                                               -->
-<!--   | Dashboard | Standup Feed | Analytics |                    -->
-<!--   |-----------|--------------|-----------|                    -->
-<!--   | ![dash](./assets/screenshots/dashboard.png) | ![feed](./assets/screenshots/feed.png) | ![analytics](./assets/screenshots/analytics.png) | -->
-<!--                                                               -->
-<!--   Tip: Use 1280x800px screenshots for best results            -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
+![DevSync Dash](https://github.com/user-attachments/assets/7a47f426-e3b1-401e-a918-bb6cef14e643)
+![DevSync Feed](https://github.com/user-attachments/assets/ee154304-4bf0-49cf-b746-5019a9e7b8c2)
 
 <br />
 
