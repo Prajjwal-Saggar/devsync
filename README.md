@@ -23,7 +23,7 @@
 
 <br />
 
-[Live Demo](https://devsync-bay.vercel.app/login) &nbsp;·&nbsp; [Report Bug](../../issues) &nbsp;·&nbsp; [Request Feature](../../issues)
+·&nbsp; [Report Bug](../../issues) &nbsp;·&nbsp; [Request Feature](../../issues)
 
 </div>
 
